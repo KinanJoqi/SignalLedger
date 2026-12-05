@@ -2,6 +2,18 @@
 
 Warum taucht für ein Konto ein Hinweis auf, für ein anderes mit ähnlich vielen Fehlanmeldungen keiner? SignalLedger speichert pseudonyme Anmeldeereignisse lokal in SQLite. Jeder Treffer enthält die IDs der auslösenden Ereignisse. Damit lässt sich das Ergebnis am Rohdatensatz nachvollziehen.
 
+## Ermittlungsfälle mit nachvollziehbarer Historie
+
+Aus einem Treffer lässt sich eine dauerhafte Fallakte erstellen. Sie hält die Detektorparameter, die ursprünglichen Beleg-IDs und alle Bearbeitungsschritte fest. Zwei Personen, die dieselbe ältere Revision bearbeiten, können sich ihre Änderung nicht unbemerkt überschreiben.
+
+```bash
+python3 ledger.py --db demo.sqlite ingest examples/auth.jsonl
+python3 -m triage --db demo.sqlite sync
+python3 -m triage --db demo.sqlite queue --state open
+```
+
+Ein erneuter Sync erkennt vorhandene Akten. `move` dokumentiert Prüfung, Abschluss oder Wiederaufnahme. `show` verbindet die Entscheidungen wieder mit den einzelnen Anmeldeereignissen. [Vollständiger Ablauf mit Zustandsmodell](docs/investigations.md)
+
 ## Beispiel ausführen
 
 Python 3.10+ genügt. Starte im Projektordner.
